@@ -1,0 +1,26 @@
+services:
+  node1:
+    build: .
+    environment:
+      NODE_ID: node1
+      PEERS: http://node2:8080,http://node3:8080
+    ports: ["127.0.0.1:8080:8080"]
+    volumes: ["node1:/app/data"]
+  node2:
+    build: .
+    environment:
+      NODE_ID: node2
+      PEERS: http://node1:8080,http://node3:8080
+    ports: ["127.0.0.1:8081:8080"]
+    volumes: ["node2:/app/data"]
+  node3:
+    build: .
+    environment:
+      NODE_ID: node3
+      PEERS: http://node1:8080,http://node2:8080
+    ports: ["127.0.0.1:8082:8080"]
+    volumes: ["node3:/app/data"]
+volumes:
+  node1:
+  node2:
+  node3:
