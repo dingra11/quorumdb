@@ -1,5 +1,5 @@
 # QuorumDB
-A local, fixed-membership Raft-style replicated persistent key-value store in Go. Educational prototype, not a production database.
+A local, fixed-membership Raft-style replicated persistent key-value store in Go.
 
 ## Quick start
 `docker compose up --build` runs three nodes on localhost ports 8080–8082. Open each dashboard and submit writes at the leader. Alternatively `go run .` runs a single-node cluster from this directory. For multiple native processes set distinct NODE_ID, ADDR, STATE_PATH and comma-separated PEERS. Never share data paths.
