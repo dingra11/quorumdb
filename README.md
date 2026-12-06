@@ -15,6 +15,7 @@ flowchart LR
  Follower2 -->|ACK| Leader
  Leader -->|Majority and current term| Commit --> Snapshot
 ```
+
 `main.go`: Node owns a mutex-protected persistent state and election deadline; proposal mutex serializes client writes. Election RPC compares last log term/index; replication maintains per-peer next/match indices. State replacement uses temporary file, fsync, rename and directory fsync. A leader appends a no-op in its own term. Reads materialize the local committed log and may be stale. `web/`: live node dashboard and write form. `main_test.go`: persistence, conflicting entries, majority loss and API method checks.
 
 ## API
